@@ -1,28 +1,10 @@
-# Automatically request administrator privileges
-$isAdmin = ([Security.Principal.WindowsPrincipal]
+# Verify administrator privileges
+if (-not ([Security.Principal.WindowsPrincipal]
     [Security.Principal.WindowsIdentity]::GetCurrent()
 ).IsInRole(
     [Security.Principal.WindowsBuiltInRole]::Administrator
-)
-
-if (-not $isAdmin) {
-    Write-Host "Requesting administrator privileges..." -ForegroundColor Yellow
-
-    if (-not $PSCommandPath) {
-        Write-Warning "Save the launcher as a .ps1 file before running it."
-        return
-    }
-
-    try {
-        Start-Process powershell.exe `
-            -Verb RunAs `
-            -ArgumentList "-NoProfile -File `"$PSCommandPath`"" `
-            -ErrorAction Stop
-    }
-    catch {
-        Write-Warning "Administrator elevation was cancelled or failed."
-    }
-
+)) {
+    Write-Warning "Please run PowerShell as Administrator first!"
     return
 }
 
