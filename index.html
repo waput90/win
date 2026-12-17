@@ -1,5 +1,5 @@
-# Master Launcher Menu (Save as index.html in your repo)
-$baseUrl = "https://github.io"
+# Master Launcher Menu (Hosted as index.html on GitHub Pages)
+$baseUrl = "https://waput90.github.io"
 
 while ($true) {
     Clear-Host
@@ -8,15 +8,27 @@ while ($true) {
     Write-Host "==========================================" -ForegroundColor Cyan
     Write-Host ""
     Write-Host "[1] Driver Backup & Restore"
+    Write-Host "[2] Windows Activator 10/11 KMS"
     Write-Host "[Q] Quit"
     Write-Host ""
 
-    $choice = Read-Host "Select a tool"
+    $choice = (Read-Host "Select a tool").Trim()
 
-    switch ($choice) {
-        "1" { irm "$baseUrl/dtool.ps1" | iex; pause }
-        "q" { exit }
-        "Q" { exit }
-        default { Write-Host "Invalid choice!" -ForegroundColor Red; Start-Sleep -Seconds 1 }
+    switch ($choice.ToLower()) {
+        "1" {
+            irm "$baseUrl/win/dtool.ps1" | iex
+            Read-Host "Press Enter to return to the menu"
+        }
+        "2" {
+            irm "$baseUrl/activator/win.ps1" | iex
+            Read-Host "Press Enter to return to the menu"
+        }
+        "q" {
+            return
+        }
+        default {
+            Write-Host "Invalid choice!" -ForegroundColor Red
+            Start-Sleep -Seconds 1
+        }
     }
 }
