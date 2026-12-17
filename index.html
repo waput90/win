@@ -1,0 +1,22 @@
+# Master Launcher Menu (Save as index.html in your repo)
+$baseUrl = "https://github.io"
+
+while ($true) {
+    Clear-Host
+    Write-Host "==========================================" -ForegroundColor Cyan
+    Write-Host "         JT WINDOWS TOOLBOX               " -ForegroundColor Cyan
+    Write-Host "==========================================" -ForegroundColor Cyan
+    Write-Host ""
+    Write-Host "[1] Driver Backup & Restore"
+    Write-Host "[Q] Quit"
+    Write-Host ""
+
+    $choice = Read-Host "Select a tool"
+
+    switch ($choice) {
+        "1" { irm "$baseUrl/dtool.ps1" | iex; pause }
+        "q" { exit }
+        "Q" { exit }
+        default { Write-Host "Invalid choice!" -ForegroundColor Red; Start-Sleep -Seconds 1 }
+    }
+}
